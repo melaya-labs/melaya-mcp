@@ -125,7 +125,7 @@ All enforced by the device or the platform, not by these instructions. If an act
 3. **Approvals are listed, never decided.** `melaya_approval_list` shows the queue. The user approves in the Melaya app or on their phone.
 4. **No administration, no LinkedIn session tools.** Not gaps to work around; they are not on this surface at any permission. Money-moving and trading connector tools are: they run only with `melaya:connectors.write`, at once and audit-logged, so confirm the exact action and amount with the user first.
 5. **Credentials.** Connector credentials are never read, set or returned here: services are connected by the user in the app. Two trigger fields do take a secret, only when the user chooses to give it to you instead of pasting it in the app: a provider's webhook signing secret (`melaya_pipeline_trigger` `create` / `rotate_secret`, field `secret`) and a stream source's auth value (`auth_value`). Both are stored encrypted and never returned. Prefer the app.
-6. **No LinkedIn.** Automating LinkedIn through a logged-in session breaks LinkedIn's terms, so the MCP server refuses its tools, the LinkedIn app and linkedin.com. Do not look for another route.
+6. **No session LinkedIn.** Automating LinkedIn through a logged-in session breaks LinkedIn's terms, so the MCP server refuses the session tools, the LinkedIn app and linkedin.com. Do not look for another route to them. LinkedIn posting, comments and Company Page analytics go through the official LinkedIn API connector (`linkedin_api`, tools `linkedin_api_*`) once the user has connected it in the Melaya app.
 
 ## Driving directly vs launching an agent
 
