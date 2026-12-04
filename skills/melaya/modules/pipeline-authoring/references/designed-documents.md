@@ -78,7 +78,7 @@ Parameters: `name`, `content` (text mode), `mime_type`, `path` (local file, up t
 | `.pptx` | `application/vnd.google-apps.presentation` | Google Slides |
 | `.pdf` | `application/pdf` (or omit conversion) | Stored as PDF |
 
-Returns `id` and `webViewLink`. The file is created in the user's Google Drive; Melaya can later see only files it created or the user picked with it (a file the client made by hand is invisible to `drive_search` until picked).
+Returns `id` and `webViewLink`. The file is created in the user's Google Drive, where `drive_search` finds it later, along with the files the client made by hand (a Drive connected before full Drive access sees only files Melaya created or the user picked).
 Requires the Google Drive connector; ask the user to connect it before you rely on it.
 
 Organise the Drive, never dump files at its root:

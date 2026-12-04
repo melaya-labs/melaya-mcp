@@ -55,7 +55,7 @@ If RECORDS is an empty array, do not create, read or write anything: reply with 
 
 | Step | Tool behaviour you rely on |
 |---|---|
-| drive_search | `name` is a contains/word match, results newest first, only files Melaya created or the user picked |
+| drive_search | `name` is a contains/word match, results newest first, the whole Drive (shared drives included; a connection made before full Drive access sees only files Melaya created or the user picked) |
 | sheets_create | `initial_values_json` must be a JSON 2-D array; it is written from A1 of `sheet_title` |
 | sheets_read_range save_to | Full range to the file, summary back with `data_rows`; an EMPTY range returns a note instead of a file (new sheet with only the header still has a header row, so the file is written) |
 | dealdb_dedupe | Errors with "no data rows" on a header-only file, hence the data_rows = 0 guard. Domain equality = 1.0; else name similarity after dropping legal suffixes (Inc, Ltd, LLC, GmbH, Labs, ...), plus domain-stem matches (0.97 x) and same stem with a different TLD (0.9). `verdict`: duplicate >= 0.92, possible_duplicate >= 0.75, else new. Returns up to `limit` (default 5) matches with `reasons` |

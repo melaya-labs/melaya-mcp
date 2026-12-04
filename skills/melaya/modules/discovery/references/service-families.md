@@ -10,7 +10,7 @@ Always confirm service ids and tool names live (`melaya_connector_tools` search,
 |---|---|---|---|---|
 | Gmail | `gmail` | sign-in | search and read mail, send mail | The pipeline sends from the default Gmail account on the card; confirm with `gmail_my_address` |
 | Calendar | `google_calendar` | sign-in | list and manage events, find free slots | |
-| Drive | `google_drive` | sign-in | find, create, upload, export, share files | Only sees files Melaya created or files opened through Melaya, not the whole Drive. "It cannot find my folder" is expected behaviour, not a bug |
+| Drive | `google_drive` | sign-in | list, search, read, create, upload, update, organize, share and delete files, shared drives included | Full Drive access. A Drive connected before full access only sees files Melaya created or opened through Melaya: "It cannot find my folder" then means reconnect Google Drive in Connectors |
 | Sheets | `google_sheets` | sign-in | read and edit spreadsheets you point it to | Give the sheet's link (the id is inside it). Data is often not on the first tab: check `sheets_list_tabs` |
 | Docs | `google_docs` | sign-in | read and edit documents you point it to | Give the document's link |
 | Meet | `google_meet` | sign-in | read meeting spaces | read-only |

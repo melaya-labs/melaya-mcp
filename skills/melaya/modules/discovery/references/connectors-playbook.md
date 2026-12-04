@@ -141,7 +141,7 @@ A Google Sheet or Doc id is the long code in its link (`https://docs.google.com/
 | test `success: false` on a key service | Wrong key, a key for another environment (test vs live), missing field (a second field such as instance URL or account id) | Ask them to re-enter the key on the card; mention which field the message names |
 | test passes, read call fails with a permission error | Key or app created without the needed scope (for example a HubSpot private app without the contacts scope) | Ask them to add the scope at the provider, regenerate the key if the provider requires it, save it again |
 | Google card shows a missing-permission message | A permission box was unticked on Google's screen | Repeat the sign-in and leave all boxes ticked |
-| Read works but "file not found" on Drive | Drive access only covers files Melaya created or files opened by id (see `service-families.md`) | Use the Sheets/Docs id from the link, or let the pipeline create the file |
+| Read works but "file not found" on Drive | The file is not shared with the connected Google account, or the Drive was connected before full Drive access (the tool then says to reconnect, see `service-families.md`) | Check the link and the account; reconnect Google Drive in Connectors when the tool asks for it |
 | "runner_offline" or nothing happens on Luma Connect | The login window opens on the runner machine | Start the runner (`melaya_runner_setup`), then click Connect again |
 | Everything fails with setup-shaped errors | Account or runner problem | `melaya_setup_status` and fix the named step |
 
@@ -152,7 +152,7 @@ There are two separate permission layers. Explain them when the user asks "why c
 1. Service permissions (scopes): what Melaya may do in, say, Gmail. Granted on the provider's screen when they connect. Melaya asks for one product at a time, with the narrowest permission that works:
    - Gmail: read and search mail, send mail.
    - Calendar: manage events and see free/busy times.
-   - Drive: only files Melaya creates or that are opened through Melaya, not the whole Drive.
+   - Drive: the whole Drive, shared drives included (list, read, create, organize, share, delete). A public or domain-wide share, a permanent delete and a change to who has access always wait for the user's approval.
    - Sheets / Docs: read and edit the spreadsheets or documents you point it to.
    - Meet: read meeting spaces only.
 2. This assistant connection (MCP consent): what the AI assistant in this chat may do in Melaya. It was chosen, box by box, when the user connected the assistant to Melaya. The "connectors" permission lets it list connected services, test them and run read tools. The separate "connectors.write" permission adds write tools (send an email, create or update a record or a file); each such write runs at once and is audit-logged, so the assistant confirms it with the user first. That includes tools that move money or trade (payments, refunds, purchases, transfers, ad budget or bid changes, orders), so the assistant confirms the exact action and amount first. If a whole capability is missing from your tools, the user left that box unticked (or connected before that permission existed); offer to have them reconnect the assistant to Melaya with it ticked. Never look for another route.
