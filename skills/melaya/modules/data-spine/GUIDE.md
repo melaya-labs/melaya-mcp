@@ -103,7 +103,7 @@ If no sheet exists, create it: invoke dealdb_schema with tab = "<TAB>", then inv
 
 Only the Recorder (the first writer) gets the create branch. Readers that find nothing should report "no database yet" rather than create an empty one.
 
-`drive_search` only sees files Melaya created or the user picked through Melaya. A sheet the client created by hand is invisible until they pick it; either let the Recorder create the spine, or ask the user to open it once through Melaya.
+`drive_search` searches the whole Drive of the connected account, shared drives included, so a sheet the client created by hand is found by name. A Drive connected before full Drive access only sees files Melaya created or the user picked: if the sheet is not found, ask the user to reconnect Google Drive in Connectors, or let the Recorder create the spine.
 
 ## Read to a file
 

@@ -56,7 +56,7 @@ A cloud-only system (hosted models such as a qwen-class model, Google Workspace 
 - `services`: every service id the user has stored credentials for (names only, never values). The list also contains model providers (their API keys live in Connectors too) and a few internal profile entries; ignore those when mapping third-party services.
 - `toolCounts`: per service, how many read and write tools it unlocks. `melaya_core` is the always-available keyless built-in family (web search, fetch, scraping, data utilities).
 
-Write the relevant subset into the inventory. Typical ids for a document-producing system: `gmail`, `google_drive`, `google_sheets`, `google_docs`, `google_calendar`. Each Google product is its own connector and its own grant: Drive connected does NOT imply Sheets or Docs. Drive only sees files Melaya created or opened; Sheets and Docs open a file by the id in its link.
+Write the relevant subset into the inventory. Typical ids for a document-producing system: `gmail`, `google_drive`, `google_sheets`, `google_docs`, `google_calendar`. Each Google product is its own connector and its own grant: Drive connected does NOT imply Sheets or Docs. Drive sees the whole Drive of the connected account (an older connection only files Melaya created or opened, until reconnected); Sheets and Docs open a file by the id in its link.
 
 ### 2.2 Find tools per service
 
