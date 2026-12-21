@@ -126,7 +126,7 @@ Local only (kind D): use the runner steps from SKILL.md section 1 (`melaya_runne
 | google_sheets | `sheets_list_tabs` then `sheets_read_range` | `{"spreadsheet_id": "<id from the sheet link>"}`, then `{"spreadsheet_id": "...", "a1_range": "A1:Z2"}` |
 | google_docs | `docs_read` | `{"document_id": "<id from the doc link>"}` |
 | slack | `slack_list_channels` | `{}` |
-| linkedin | `linkedin_session_status` | `{}` |
+| linkedin | `linkedin_session_status`, in a pipeline on the user's runner (`melaya_connector_call` does not run LinkedIn session tools) | `{}` |
 | luma | `luma_session_status` | `{}` |
 | any other | `melaya_connector_tools` `search=<service name>`; pick a `[read-only]` list/get/me/status tool with no or few required parameters | per the parameter list |
 
