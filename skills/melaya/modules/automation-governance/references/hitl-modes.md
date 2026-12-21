@@ -32,7 +32,7 @@ Second trap: `safe` is not "gate every write". In every run, triggered included,
 ## 3. Batching of approval cards
 
 - Several calls to the same gated tool in one model reply may coalesce into one batch card.
-- Never coalesced (one card per call, individually editable): `gmail_send`, `gmail_reply`, `smtp_send`, `x_post`, `x_reply`, `x_send_dm`, `x_delete_post`, `x_follow`, `tiktok_publish_video`, and any gated call whose args carry free text (`body`, `text`, `message`, `content`, `caption`, `comment`, `subject`, `title`, `html`, `markdown`).
+- Never coalesced (one card per call, individually editable): `gmail_send`, `gmail_reply`, `smtp_send`, LinkedIn message / connection request / reply / edit / post, `x_post`, `x_reply`, `x_send_dm`, `x_delete_post`, `x_follow`, `tiktok_publish_video`, and any gated call whose args carry free text (`body`, `text`, `message`, `content`, `caption`, `comment`, `subject`, `title`, `html`, `markdown`).
 - Form-modal tools always get one card per call so the form opens.
 
 ## 4. Approval lifecycle

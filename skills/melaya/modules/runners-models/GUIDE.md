@@ -51,7 +51,7 @@ A run goes to the **user's runner** when ANY of these is true. Otherwise it runs
 
 One local agent moves the WHOLE pipeline to the runner. On the runner, cloud-model agents still work: their keys travel with the run and the calls go from the user's computer straight to the provider. So a mixed pipeline (one Ollama agent, one Qwen agent) is fine, but it needs the runner online.
 
-Some tools only work from a home internet connection (tools that reuse the user's own logged-in session on sites such as Luma). A pipeline with such a tool is refused in the cloud with an error mentioning `local_runner_required`. Fix: set `force_local_runner: true` (or use only local models).
+Some tools only work from a home internet connection (tools that reuse the user's own logged-in session on sites such as LinkedIn or Luma). A pipeline with such a tool is refused in the cloud with an error mentioning `local_runner_required`. Fix: set `force_local_runner: true` (or use only local models).
 
 ### What needs which side
 
