@@ -273,7 +273,7 @@ The gate exists to put a human between an agent and a consequential action, and 
 
 Password fields are excluded from screen reads.
 
-LinkedIn through a logged-in session is not available on this surface: automating it that way breaks LinkedIn's terms, so the server refuses the LinkedIn session tools, the LinkedIn app on your phone and linkedin.com in your browser. LinkedIn's official API is available: connect the **LinkedIn API** connector in the Melaya app and your assistant can post, comment and read your Company Page analytics with its `linkedin_api_*` tools.
+LinkedIn has two routes. The official **LinkedIn API** connector (connect it in the Melaya app) is the recommended one: your assistant posts, comments and reads your Company Page analytics with its `linkedin_api_*` tools. For what the API cannot do (messages, search, profiles and connections, the feed), the LinkedIn session connector, linkedin.com in your browser and the LinkedIn app on your phone are available too. Automating a logged-in session goes against LinkedIn's terms and LinkedIn can restrict accounts that look automated, so the assistant keeps volumes low, paces like a person and stops at the first warning.
 
 Also deliberately absent, and enforced by tests rather than by convention: **administration** (no honest consent sentence exists for it), and **reading or setting connector credentials** (you connect services in the app). Two event-trigger fields are the exception, used only if you choose to hand a secret to your assistant instead of pasting it in the app: a provider's webhook signing secret and a stream source's key. Both are stored encrypted and never returned.
 

@@ -1,7 +1,7 @@
 ---
 name: cmo-build-in-public
 description: Drafts founder-voice build-in-public posts from what the company actually shipped, read from commits, releases, merged work and finished tasks, one change per post, adapted per surface, for the founder's approval. Use when a user-facing release or merge lands, for a weekly progress post, when the founder asks "what should I post this week", or when someone wants to turn the changelog into posts.
-version: 2.0.0
+version: 2.0.1
 ---
 # Build in public from shipped work
 
@@ -22,8 +22,8 @@ Turns real shipped work into one honest founder post per surface. These posts bu
 5. Check every fact against the code and the notes read this turn. If the founder's sentence does not match the diff, say so and write what the code does.
 6. Draft with one founder lens and the narrative questions in references/surface-adaptation.md. Include one thing the reader can see (a screenshot or short recording) and one honest line about what was slower or harder than expected.
 7. Adapt per surface with references/surface-adaptation.md and the team's link policy; never the same text twice. Pass every draft through skill cmo-unslop-copy and the separation test (at most one sentence shared with the company-page version).
-8. Save with `excom_save_draft`. Posting to the founder's profile (`linkedin_create_post`), `x_post` or `substack_publish_note` is send and needs the founder's approval per post.
-9. A week later read reactions with `linkedin_my_recent_posts` or `x_get_user_posts` and record with `excom_record_measurement`. Replies asking for help go to the CXO, partnership interest to the CRO.
+8. Save with `excom_save_draft`. Posting to the founder's profile (`linkedin_api_create_post`, or the session's `linkedin_create_post` when the LinkedIn API connector is not granted), `x_post` or `substack_publish_note` is send and needs the founder's approval per post.
+9. A week later read reactions with `linkedin_api_member_post_analytics` (session: `linkedin_my_recent_posts`) or `x_get_user_posts` and record with `excom_record_measurement`. Replies asking for help go to the CXO, partnership interest to the CRO.
 
 ## Output
 

@@ -118,7 +118,7 @@ Once the right app is open and you have read the screen, send the next steps in 
 - **Steps:** `click` (`target`: the text, description or resource id you read; optional `near` for identical labels), `type` (`into`: the field's label, its placeholder, or its resource id; `text`; `submit` presses Enter, which SENDS in chat apps), `press` (`Enter`, `back`, `home`, `recents`), `scroll` (`direction`, `times`), `wait` (`ms`), `expect` (`url_contains` = the app id, and/or `text`), `collect` and `for_each` exactly as in the browser (see `browser-setup-and-operation.md`). For `collect` on the phone, describe items by `name_contains` (feed cards carry a description such as "Posted in r/..."; ads say "Promoted post" instead), `rid` (resource id ending) or `role` (class).
 - **Notification banners:** before each step, a notification covering the screen is swiped up out of the way (it stays in the shade, unread), so it cannot catch the tap.
 - **Duplicates:** rows of identical buttons are tapped at their own position, not through a shared id.
-- **Statuses and options:** as in the browser (`completed`, `ambiguous`, `low_confidence`, `no_progress`, `unknown_outcome`, ...; `budget_s`, `steps_json`).
+- **Statuses and options:** as in the browser (`completed`, `ambiguous`, `low_confidence`, `no_progress`, `unknown_outcome`, ...; `humanize`, `budget_s`, `steps_json`).
 - **Safety:** every tap goes through the same path as `melaya_phone_click` / `melaya_phone_type`, so allowed apps, the on-device publish and payment gates and approvals apply. MCP phone control runs in `safe` mode: commit-like controls (send, post, follow, connect, register...) are handed back unless `allow_commit: true`, and even then the phone shows its approval card. Never put a publish in fast mode; use `melaya_phone_publish`.
 - **When not to use it:** a screen you have not read, games and video (no tree), and anything where each result decides the next step.
 
@@ -128,6 +128,7 @@ Once the right app is open and you have read the screen, send the next steps in 
 - An element marked as covered by another view should not be tapped by position; scroll it into view or click it by text or id.
 - One action, then verify. If the screen is not what you expected, press Back and re-read rather than tapping on.
 - A command that times out while the phone is alive is usually a slow wake-up: retry the SAME call once before concluding anything. If it still fails, call `melaya_phone_wake`.
+- Human pace. Rapid-fire actions on social apps look like a bot.
 
 ### Publishing and approvals on the phone
 
