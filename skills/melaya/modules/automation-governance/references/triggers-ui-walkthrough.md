@@ -158,7 +158,7 @@ After creation, the "Setup" tab of an instant trigger shows:
 | "Zendesk ticket changes" | - | Zendesk administrator. |
 | "Zoom meeting events" | "Label" | Manual (event subscription in your Zoom app, secret token into the Zoom connector, "Resync"). |
 
-No instant version today (use a regular app check, a webhook, or email plus the Gmail instant trigger): Reddit, Medium, Substack, Search Console, Analytics, most ad platforms other than Meta Ads, Zoho Mail, HubSpot connected with a private app token (HubSpot portals connected with Sign in with HubSpot have instant contact, company, deal and ticket events), LinkedIn, X, Outlook and other Microsoft 365 apps, public-data sources.
+No instant version today (use a regular app check, a webhook, or email plus the Gmail instant trigger): Reddit, Medium, Substack, Search Console, Analytics, most ad platforms other than Meta Ads, Zoho Mail, HubSpot connected with a private app token (HubSpot portals connected with Sign in with HubSpot have instant contact, company, deal and ticket events), X, Outlook and other Microsoft 365 apps, public-data sources.
 
 ### 2.2 Webhook triggers (a service calls a URL)
 
@@ -233,7 +233,9 @@ Use when the app has no instant version, the instant version is "setup pending",
 6. "Name", then "Next" through the wizard; "Save and try" creates it.
 7. On the card "Setup" tab, "App check" shows "Waiting", "Checking", "Working", "Error" or "Blocked", "First check pending", "Last check ...", "next ...", "every N min", "N events so far", and a "Check now" button: a dry check that shows "Found N items. New ones that would become events: N." without firing. "Use the first one as the sample event" loads a real item into the dry run box.
 
-Ready app checks: "New email in Gmail", "New email in Zoho Mail", "New comment on a Facebook post", "New comment on an Instagram post", "New post on a LinkedIn page", "New message in a LinkedIn page inbox", "New mention on X", "New Marsel notification", "New message in a Discord channel", "New Gitea issue", "New Gitea pull request", "HubSpot deal created or changed", "Pipedrive deal changed", "New Klaviyo profile", "New Klaviyo event", "New Airtable record", "Upcoming calendar event", "New queued Safe transaction" (Safe connector with a free API key), and ones that need nothing connected: "New job at a company", "New job at a company (Lever)", "New Bluesky post", "New DEV article", "New legal entity (LEI)", "New Norwegian company", "New French company", "New governance proposal", "Stablecoin depeg", "Token received by a wallet", "New DEX pool".
+Ready app checks: "New email in Gmail", "New email in Zoho Mail", "New comment on a Facebook post", "New comment on an Instagram post", "New mention on X", "New Marsel notification", "New message in a Discord channel", "New Gitea issue", "New Gitea pull request", "HubSpot deal created or changed", "Pipedrive deal changed", "New Klaviyo profile", "New Klaviyo event", "New Airtable record", "Upcoming calendar event", "New queued Safe transaction" (Safe connector with a free API key), and ones that need nothing connected: "New job at a company", "New job at a company (Lever)", "New Bluesky post", "New DEV article", "New legal entity (LEI)", "New Norwegian company", "New French company", "New governance proposal", "Stablecoin depeg", "Token received by a wallet", "New DEX pool".
+
+LinkedIn Page comments, mentions, shares and lead forms arrive instantly once the LinkedIn API connector is connected. There is no LinkedIn app check for the personal session: it would run on Melaya's servers, and the session only runs on your own computer.
 
 Custom app checks (any read tool of your choice): not in the app yet. An agent can create one over MCP; the user then sees and edits it like a preset.
 
