@@ -9,6 +9,8 @@
 
 **Let an AI assistant use your Android phone, your browser, and the rest of your Melaya account.**
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-melaya-labs-melaya-mcp-b2f67869/badge.svg)](https://www.tensorblock.co/mcp/servers/github-melaya-labs-melaya-mcp-b2f67869)
+
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-org.melaya%2Fmelaya-6E56CF)](https://registry.modelcontextprotocol.io)
 [![Release](https://img.shields.io/github/v/release/melaya-labs/melaya-mcp?color=10B981)](https://github.com/melaya-labs/melaya-mcp/releases)
 [![Smithery](https://img.shields.io/badge/Smithery-listed-8B5CF6)](https://smithery.ai/servers/info-h530/melaya)
